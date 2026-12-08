@@ -10,7 +10,8 @@ O projeto treina um classificador de inadimplência e o cerca de quatro proteç�
 2. **Detecção de drift (Evidently AI + PSI + Kolmogorov-Smirnov)** compara a
    produção, mês a mês, com o dataset de referência usado no treino.
 3. **Observabilidade (logs JSON centralizados + MLflow + painel HTML)** mostra a
-   saúde do pipeline, a latência, o volume, o drift e os alertas.
+   saúde do pipeline, a estabilidade da infraestrutura (CPU, memória, disco), a
+   latência, o volume, o drift e os alertas.
 4. **Governança (LGPD)**: pseudonimização, minimização, base legal, retenção,
    auditoria de viés e uma **análise causal** da degradação.
 
@@ -333,13 +334,36 @@ Backend SQLite local (`mlflow.db`), artefatos em `mlartifacts/`.
 | Experimento | Conteúdo |
 |---|---|
 | `credit-scoring-training` | parâmetros, métricas de teste dos dois candidatos, `model_metadata.json`, modelo com *signature* e *input example*; versão registrada em `credit-scoring` com alias `champion` |
-| `credit-scoring-monitoring` | uma execução por rodada do monitor, com **séries temporais** (`step` = ordem do lote) de AUC, recall, PSI por feature, PSI do score, share de drift, linhas, latência e alertas; **uma execução filha por lote**, com tag `status` (`processed`/`blocked`) e o relatório do contrato e o HTML do Evidently como artefatos |
+| `credit-scoring-monitoring` | uma execução por rodada do monitor, com **métricas de sistema** do MLflow (`system/cpu_utilization_percentage`, memória, disco e rede, amostradas a cada 1 s), parâmetros da máquina (`host_*`), **séries temporais** (`step` = ordem do lote) de AUC, recall, PSI por feature, PSI do score, share de drift, linhas, latência e alertas; **uma execução filha por lote**, com tag `status` (`processed`/`blocked`) e o relatório do contrato e o HTML do Evidently como artefatos |
+
+### Infraestrutura
+
+Cada tarefa do pipeline é medida por um amostrador de recursos
+(`src/credit_monitor/monitoring/infra.py`, com `psutil`):
+
+- **Memória do processo**: RSS no fim da tarefa e **pico** (um thread lê a cada 50 ms).
+- **Tempo de CPU** consumido pela tarefa (ms). Percentual por tarefa seria ruído,
+  porque as etapas duram milissegundos e o relógio de CPU do sistema tem
+  resolução de ~15 ms; o percentual é calculado por lote (CPU somada ÷ duração somada).
+- **Memória da máquina** (% em uso) durante o lote.
+- **Retrato da máquina** no início da rodada: núcleos, memória total e livre,
+  disco livre (`monitoring_summary.json` → `host` e parâmetros `host_*` no MLflow).
+- **CPU, memória, disco e rede da máquina ao longo do tempo**: monitor de sistema
+  do MLflow, ligado na execução do monitoramento.
+
+![Infraestrutura](reports/figures/infrastructure.png)
+
+Na execução versionada (8 núcleos, 31,8 GB), o pipeline ficou estável em
+**~500–520 MB de pico de memória** em todos os lotes, longe do limite de alerta
+(2.048 MB), e consumiu ~1,0–1,3 s de CPU por lote de 8.000 linhas, ~90% dele no
+cálculo de drift (Evidently). O lote corrompido gastou 47 ms de CPU: foi barrado
+na validação, antes das etapas caras.
 
 ### Painel
 
 [`reports/dashboard.html`](reports/dashboard.html) é gerado a cada execução e
 reúne: KPIs, status de cada tarefa por lote, volume aprovado × quarentena,
-latência por etapa, mapa de calor de PSI, desempenho ao longo do tempo, tabela
+latência por etapa, infraestrutura (memória e CPU), mapa de calor de PSI, desempenho ao longo do tempo, tabela
 de alertas, atribuição causal e viés por idade.
 
 ### Métricas de saúde
@@ -348,6 +372,10 @@ de alertas, atribuição causal e viés por idade.
 |---|---|---|---|
 | `status` da tarefa | sucesso ou falha de `ingest`, `privacy`, `validate`, `score`, `drift`, `performance`, `alerts` | `pipeline_runs.jsonl`, painel | qualquer `failed` interrompe o lote e aparece no painel |
 | `latency_<tarefa>_ms`, `total_latency_ms` | latência de cada etapa e do lote | `TaskTracker` → MLflow | referência atual: 0,6–0,8 s por lote de 8.000 linhas (o Evidently é ~95% do tempo) |
+| `infra_peak_rss_mb` | pico de memória do pipeline no lote | `ResourceSampler` → MLflow | ≥ 2.048 MB → `INFRASTRUCTURE` (atenção) |
+| `infra_cpu_time_ms`, `infra_cpu_percent` | CPU consumida no lote (tempo e % de um núcleo) | `ResourceSampler` → MLflow | acompanhamento de capacidade |
+| `infra_system_memory_percent` | memória da máquina em uso | `psutil` → MLflow | ≥ 90% → `INFRASTRUCTURE` crítico |
+| `system/*` (CPU, memória, disco, rede) | recursos da máquina a cada 1 s | monitor de sistema do MLflow | acompanhamento |
 | `rows_received`, `rows_valid`, `rows_quarantined` | volume processado e descartado | contrato → MLflow | lote com qualquer linha reprovada é bloqueado |
 | `contract_failures`, `contract_passed` | violações do contrato | contrato → MLflow | alerta `DATA_QUALITY` crítico |
 | `psi_<feature>`, `ks_<feature>` | drift de cada variável | `stats.py` | PSI ≥ 0,10 atenção; ≥ 0,25 crítico → `FEATURE_DRIFT` |
@@ -356,6 +384,9 @@ de alertas, atribuição causal e viés por idade.
 | `roc_auc`, `ks`, `recall`, `precision` | qualidade do modelo (rótulos chegam com atraso) | `metrics.py` | queda de AUC ≥ 0,03 → `PERFORMANCE_DEGRADATION` (crítico se ≥ 0,06); queda de recall ≥ 0,10 → crítico |
 | `approval_rate`, `default_rate`, `mean_score` | decisão do modelo × realidade | `metrics.py` | acompanhamento de negócio (calibração) |
 | `alerts`, `alerts_total` | quantidade de alertas por lote e por rodada | `alerts.py` → MLflow | — |
+
+Nenhum alerta de infraestrutura disparou na execução versionada: o
+pipeline ficou dentro da capacidade em todos os lotes.
 
 ### Alertas gerados
 
@@ -583,7 +614,7 @@ Prescrição:
 ## Qualidade de código
 
 ```bash
-uv run pytest            # 35 testes, cobertura mínima de 80% (atual: ~99%)
+uv run pytest            # 38 testes, cobertura mínima de 80% (atual: ~99%)
 uv run ruff check .
 uv run black --check .
 uv run mypy              # disallow_untyped_defs
