@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Segredos e configuração local
+.env
+
+# Dados (reproduzíveis com `python -m credit_monitor all`)
+/data/raw/
+/data/reference/
+/data/production/
+/data/quarantine/
+
+# MLflow local (backend SQLite + artefatos)
+/mlflow.db
+/mlartifacts/
+/mlruns/
+
+# Relatórios Evidently: ~4,6 MB cada; versionamos só os meses-chave
+/reports/evidently/*.html
+!/reports/evidently/month_01.html
+!/reports/evidently/month_04.html
+!/reports/evidently/month_06.html
