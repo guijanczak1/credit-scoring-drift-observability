@@ -58,6 +58,30 @@ def fig_latency(runs: pd.DataFrame) -> go.Figure:
     return fig
 
 
+def fig_infra(runs: pd.DataFrame, summary: pd.DataFrame, t: Thresholds) -> go.Figure:
+    infra = pd.DataFrame(list(summary["infra"])).assign(batch=summary["batch"])
+    fig = make_subplots(
+        rows=1,
+        cols=2,
+        subplot_titles=("Memória do pipeline (MB)", "Tempo de CPU por etapa (ms)"),
+    )
+    fig.add_bar(
+        x=infra["batch"], y=infra["peak_rss_mb"], name="pico de RSS", marker_color=INK, row=1, col=1
+    )
+    fig.add_scatter(
+        x=infra["batch"],
+        y=[t.peak_memory_mb_alert] * len(infra),
+        name="limite de alerta",
+        line={"dash": "dash", "color": BAD},
+        row=1,
+        col=1,
+    )
+    for task, g in runs.groupby("task", sort=False):
+        fig.add_bar(x=g["batch"], y=g["cpu_time_ms"], name=f"CPU {task}", row=1, col=2)
+    fig.update_layout(title="Estabilidade da infraestrutura", height=420, barmode="stack")
+    return fig
+
+
 def fig_psi(summary: pd.DataFrame, t: Thresholds) -> go.Figure:
     processed = summary[summary["status"] == "processed"]
     cols = [*FEATURES, SCORE_COLUMN]
@@ -152,6 +176,16 @@ def _alerts_table(alerts: pd.DataFrame) -> str:
     )
 
 
+def _host_html(host: dict[str, float]) -> str:
+    if not host:
+        return ""
+    return (
+        f"<p>Máquina: {host['cpu_count']:.0f} núcleos · {host['memory_total_mb']:,.0f} MB de "
+        f"memória ({host['memory_available_mb']:,.0f} MB livres no início) · "
+        f"{host['disk_free_percent']:.0f}% de disco livre</p>"
+    )
+
+
 def _status_color(value: object) -> str:
     return STATUS_COLOR.get(str(value), "#d0d7de")
 
@@ -195,6 +229,7 @@ def build_dashboard(reports_dir: Path, thresholds: Thresholds | None = None) -> 
         ("alertas críticos", f"{critical}", BAD if critical else OK),
         ("AUC referência", f"{reference['roc_auc']:.3f}", INK),
         ("AUC último lote", f"{last['metrics']['roc_auc']:.3f}" if last is not None else "-", BAD),
+        ("pico de memória", f"{runs['peak_rss_mb'].max():.0f} MB", INK),
     ]
     kpi_html = "".join(
         f"<div class='kpi'><b style='color:{c}'>{v}</b><span>{k}</span></div>" for k, v, c in kpis
@@ -203,6 +238,10 @@ def build_dashboard(reports_dir: Path, thresholds: Thresholds | None = None) -> 
         (
             "Saúde do pipeline",
             _tasks_table(runs) + _fig_html(fig_volume(summary)) + _fig_html(fig_latency(runs)),
+        ),
+        (
+            "Infraestrutura",
+            _host_html(payload.get("host", {})) + _fig_html(fig_infra(runs, summary, t)),
         ),
         ("Data drift", _fig_html(fig_psi(summary, t))),
         ("Modelo", _fig_html(fig_performance(summary, reference, t))),

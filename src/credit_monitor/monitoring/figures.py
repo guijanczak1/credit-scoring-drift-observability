@@ -74,6 +74,30 @@ def causal(reports_dir: Path, out: Path) -> Path:
     return _save(fig, out)
 
 
+def infrastructure(reports_dir: Path, out: Path, t: Thresholds) -> Path:
+    lines = (reports_dir / "pipeline_runs.jsonl").read_text(encoding="utf-8").splitlines()
+    runs = pd.DataFrame([json.loads(x) for x in lines if x.strip()])
+    batches = list(dict.fromkeys(runs["batch"]))
+    peak = runs.groupby("batch", sort=False)["peak_rss_mb"].max().reindex(batches)
+    cpu = runs.pivot_table(index="batch", columns="task", values="cpu_time_ms", sort=False)
+    cpu = cpu.reindex(batches).fillna(0.0)
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4))
+    a1.bar(batches, peak, color=INK)
+    a1.axhline(t.peak_memory_mb_alert, color=BAD, ls="--", label="limite de alerta")
+    a1.set_title("Pico de memória do pipeline por lote (MB)")
+    a1.legend(fontsize=8)
+    bottom = np.zeros(len(batches))
+    for task in cpu.columns:
+        a2.bar(batches, cpu[task], bottom=bottom, label=str(task))
+        bottom += cpu[task].to_numpy()
+    a2.set_title("Tempo de CPU por etapa (ms)")
+    a2.legend(fontsize=7, ncol=2)
+    for ax in (a1, a2):
+        ax.tick_params(axis="x", rotation=30)
+        ax.grid(alpha=0.3)
+    return _save(fig, out)
+
+
 def _save(fig: plt.Figure, out: Path) -> Path:
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.tight_layout()
@@ -89,6 +113,7 @@ def build_figures(reports_dir: Path, thresholds: Thresholds | None = None) -> li
     paths = [
         psi_heatmap(reports_dir, figs / "psi_heatmap.png", t),
         performance(reports_dir, figs / "performance.png", t),
+        infrastructure(reports_dir, figs / "infrastructure.png", t),
     ]
     if (reports_dir / "causal_analysis.json").exists():
         paths.append(causal(reports_dir, figs / "causal_attribution.png"))
