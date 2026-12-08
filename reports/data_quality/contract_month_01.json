@@ -1,7 +1,7 @@
 {
   "batch": "month_01",
   "mode": "block",
-  "validated_at": "2026-12-08T13:42:33.507052+00:00",
+  "validated_at": "2026-12-08T14:01:09.472529+00:00",
   "passed": true,
   "rows": 8000,
   "valid_rows": 8000,

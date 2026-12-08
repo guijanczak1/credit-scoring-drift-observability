@@ -1,7 +1,7 @@
 {
   "batch": "historico_bruto",
   "mode": "filter",
-  "validated_at": "2026-12-08T13:42:26.835908+00:00",
+  "validated_at": "2026-12-08T14:01:03.921921+00:00",
   "passed": false,
   "rows": 150000,
   "valid_rows": 117522,
