@@ -60,9 +60,7 @@ def build_schema(labeled: bool = True) -> pa.DataFrameSchema:
         ),
         "age": pa.Column(int, in_range(AGE_MIN, AGE_MAX), nullable=False, coerce=True),
         "late_30_59": _count("late_30_59", LATE_MAX),
-        "debt_ratio": pa.Column(
-            float, in_range(0.0, DEBT_RATIO_MAX), nullable=False, coerce=True
-        ),
+        "debt_ratio": pa.Column(float, in_range(0.0, DEBT_RATIO_MAX), nullable=False, coerce=True),
         "monthly_income": pa.Column(
             float, in_range(INCOME_MIN, INCOME_MAX), nullable=False, coerce=True
         ),
