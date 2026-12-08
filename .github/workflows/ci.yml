@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  quality:
+    name: Lint, tipos e testes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - run: uv run black --check .
+      - run: uv run mypy
+      - run: uv run pytest
+
+  data-contract:
+    name: Contrato de dados bloqueia lote corrompido
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen --no-dev
+      - name: O lote corrompido precisa ser reprovado (exit 1)
+        run: |
+          if uv run python -m credit_monitor validate data/samples/lote_corrompido.csv; then
+            echo "::error::o contrato aprovou um lote com erros"; exit 1
+          fi
+          echo "contrato bloqueou o lote, como esperado"
