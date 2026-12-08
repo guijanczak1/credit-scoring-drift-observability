@@ -1,0 +1,144 @@
+{
+  "batch": "historico_bruto",
+  "mode": "filter",
+  "validated_at": "2026-12-08T13:42:26.835908+00:00",
+  "passed": false,
+  "rows": 150000,
+  "valid_rows": 117522,
+  "invalid_rows": 32478,
+  "failures": 79813,
+  "by_rule": [
+    {
+      "column": "monthly_income",
+      "check": "not_nullable",
+      "failures": 29731,
+      "examples": "nan"
+    },
+    {
+      "column": "debt_ratio",
+      "check": "in_range(0.0, 50.0)",
+      "failures": 25934,
+      "examples": "251.0, 1565.0, 2701.0, 3969.0, 2202.0"
+    },
+    {
+      "column": "dependents",
+      "check": "dtype('int64')",
+      "failures": 3924,
+      "examples": "nan"
+    },
+    {
+      "column": "dependents",
+      "check": "not_nullable",
+      "failures": 3924,
+      "examples": "nan"
+    },
+    {
+      "column": "dependents",
+      "check": "coerce_dtype('int64')",
+      "failures": 3924,
+      "examples": "nan"
+    },
+    {
+      "column": "monthly_income",
+      "check": "in_range(100.0, 250000.0)",
+      "failures": 2297,
+      "examples": "1.0, 0.0, 83.0, 40.0, 2.0"
+    },
+    {
+      "column": "revolving_utilization",
+      "check": "multiple_fields_uniqueness",
+      "failures": 1000,
+      "examples": "0.9999999, 0.0"
+    },
+    {
+      "column": "real_estate_loans",
+      "check": "multiple_fields_uniqueness",
+      "failures": 1000,
+      "examples": "0.0"
+    },
+    {
+      "column": "age",
+      "check": "multiple_fields_uniqueness",
+      "failures": 1000,
+      "examples": "77.0, 52.0, 90.0, 79.0, 81.0"
+    },
+    {
+      "column": "debt_ratio",
+      "check": "multiple_fields_uniqueness",
+      "failures": 1000,
+      "examples": "0.0, 3.0, 7.0, 0.633373934, 24.0"
+    },
+    {
+      "column": "open_credit_lines",
+      "check": "multiple_fields_uniqueness",
+      "failures": 1000,
+      "examples": "0.0, 2.0, 1.0, 3.0, 4.0"
+    },
+    {
+      "column": "late_90",
+      "check": "multiple_fields_uniqueness",
+      "failures": 1000,
+      "examples": "0.0, 98.0, 1.0"
+    },
+    {
+      "column": "late_60_89",
+      "check": "multiple_fields_uniqueness",
+      "failures": 1000,
+      "examples": "0.0, 98.0"
+    },
+    {
+      "column": "late_30_59",
+      "check": "multiple_fields_uniqueness",
+      "failures": 1000,
+      "examples": "0.0, 98.0"
+    },
+    {
+      "column": "dependents",
+      "check": "multiple_fields_uniqueness",
+      "failures": 833,
+      "examples": "0.0, 1.0, 2.0"
+    },
+    {
+      "column": "late_60_89",
+      "check": "in_range(0, 20)",
+      "failures": 269,
+      "examples": "98, 96"
+    },
+    {
+      "column": "late_90",
+      "check": "in_range(0, 20)",
+      "failures": 269,
+      "examples": "98, 96"
+    },
+    {
+      "column": "late_30_59",
+      "check": "in_range(0, 20)",
+      "failures": 269,
+      "examples": "98, 96"
+    },
+    {
+      "column": "revolving_utilization",
+      "check": "in_range(0.0, 10.0)",
+      "failures": 241,
+      "examples": "3081.0, 20514.0, 6324.0, 1708.0, 29110.0"
+    },
+    {
+      "column": "monthly_income",
+      "check": "multiple_fields_uniqueness",
+      "failures": 150,
+      "examples": "929.0, 1000.0, 820.0, 2500.0, 0.0"
+    },
+    {
+      "column": "client_id",
+      "check": "field_uniqueness",
+      "failures": 34,
+      "examples": "4fcedabe2c0a3b33, 30c4e88c67906f23, a561661a5eec4ba0, cdc1b4a7f60ac643, afa05fbcd817c1a7"
+    },
+    {
+      "column": "age",
+      "check": "in_range(18, 100)",
+      "failures": 14,
+      "examples": "0, 101, 102, 105, 103"
+    }
+  ]
+}

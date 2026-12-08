@@ -1,0 +1,192 @@
+{
+  "batch": "month_06",
+  "observed": {
+    "score_psi": 0.2070247553753064,
+    "mean_score": 0.10429646397639335,
+    "denial_rate": 0.11762499999999998,
+    "roc_auc": 0.7201599881018146,
+    "recall": 0.3683168316831683
+  },
+  "attribution": [
+    {
+      "feature": "revolving_utilization",
+      "feature_psi": 0.11855525420310087,
+      "score_psi_if_reverted": 0.09605444144722589,
+      "score_psi_explained": 0.11097031392808052,
+      "denial_rate_if_reverted": 0.08362500000000006,
+      "denial_rate_effect": 0.03399999999999992,
+      "mean_score_effect": 0.022495858629212884
+    },
+    {
+      "feature": "age",
+      "feature_psi": 0.5367317652535168,
+      "score_psi_if_reverted": 0.10342343324180953,
+      "score_psi_explained": 0.10360132213349688,
+      "denial_rate_if_reverted": 0.10450000000000004,
+      "denial_rate_effect": 0.013124999999999942,
+      "mean_score_effect": 0.00886924126301833
+    },
+    {
+      "feature": "debt_ratio",
+      "feature_psi": 0.3544018420213309,
+      "score_psi_if_reverted": 0.12571295973422503,
+      "score_psi_explained": 0.08131179564108137,
+      "denial_rate_if_reverted": 0.10275000000000001,
+      "denial_rate_effect": 0.014874999999999972,
+      "mean_score_effect": 0.010597275236123721
+    },
+    {
+      "feature": "monthly_income",
+      "feature_psi": 0.24235829772078166,
+      "score_psi_if_reverted": 0.20470521698979982,
+      "score_psi_explained": 0.002319538385506581,
+      "denial_rate_if_reverted": 0.11862499999999998,
+      "denial_rate_effect": -0.0010000000000000009,
+      "mean_score_effect": 0.00010352977631747362
+    },
+    {
+      "feature": "real_estate_loans",
+      "feature_psi": 0.00019440154004820453,
+      "score_psi_if_reverted": 0.20686313584205723,
+      "score_psi_explained": 0.00016161953324916878,
+      "denial_rate_if_reverted": 0.118,
+      "denial_rate_effect": -0.0003750000000000142,
+      "mean_score_effect": -7.661004924854053e-05
+    },
+    {
+      "feature": "late_30_59",
+      "feature_psi": 0.001034685568194605,
+      "score_psi_if_reverted": 0.2070247553753064,
+      "score_psi_explained": 0.0,
+      "denial_rate_if_reverted": 0.11762499999999998,
+      "denial_rate_effect": 0.0,
+      "mean_score_effect": 0.0
+    },
+    {
+      "feature": "open_credit_lines",
+      "feature_psi": 0.001453775849329212,
+      "score_psi_if_reverted": 0.2070247553753064,
+      "score_psi_explained": 0.0,
+      "denial_rate_if_reverted": 0.11762499999999998,
+      "denial_rate_effect": 0.0,
+      "mean_score_effect": 0.0
+    },
+    {
+      "feature": "late_90",
+      "feature_psi": 0.0007319218356851457,
+      "score_psi_if_reverted": 0.2070247553753064,
+      "score_psi_explained": 0.0,
+      "denial_rate_if_reverted": 0.11762499999999998,
+      "denial_rate_effect": 0.0,
+      "mean_score_effect": 0.0
+    },
+    {
+      "feature": "late_60_89",
+      "feature_psi": 0.00046310758779714216,
+      "score_psi_if_reverted": 0.2070247553753064,
+      "score_psi_explained": 0.0,
+      "denial_rate_if_reverted": 0.11762499999999998,
+      "denial_rate_effect": 0.0,
+      "mean_score_effect": 0.0
+    },
+    {
+      "feature": "dependents",
+      "feature_psi": 0.001738054403836842,
+      "score_psi_if_reverted": 0.2070247553753064,
+      "score_psi_explained": 0.0,
+      "denial_rate_if_reverted": 0.11762499999999998,
+      "denial_rate_effect": 0.0,
+      "mean_score_effect": 0.0
+    }
+  ],
+  "all_covariates_reverted": {
+    "score_psi": 0.002223501328033701,
+    "mean_score": 0.06861843639094295,
+    "denial_rate": 0.06800000000000006,
+    "roc_auc": 0.7282232042946782,
+    "recall": 0.24752475247524752
+  },
+  "calibration_by_score_band": [
+    {
+      "score_band": "Q1",
+      "clients": 2351,
+      "predicted": 0.0075224755118513936,
+      "observed": 0.006805614632071459,
+      "dataset": "reference"
+    },
+    {
+      "score_band": "Q2",
+      "clients": 2350,
+      "predicted": 0.013032526334726792,
+      "observed": 0.014042553191489362,
+      "dataset": "reference"
+    },
+    {
+      "score_band": "Q3",
+      "clients": 2351,
+      "predicted": 0.025403338644578582,
+      "observed": 0.02339430029774564,
+      "dataset": "reference"
+    },
+    {
+      "score_band": "Q4",
+      "clients": 2350,
+      "predicted": 0.05334527509176676,
+      "observed": 0.05702127659574468,
+      "dataset": "reference"
+    },
+    {
+      "score_band": "Q5",
+      "clients": 2351,
+      "predicted": 0.23922368472153527,
+      "observed": 0.24500212675457253,
+      "dataset": "reference"
+    },
+    {
+      "score_band": "Q1",
+      "clients": 704,
+      "predicted": 0.007844536208630211,
+      "observed": 0.04403409090909091,
+      "dataset": "current"
+    },
+    {
+      "score_band": "Q2",
+      "clients": 1379,
+      "predicted": 0.01338332639453104,
+      "observed": 0.05583756345177665,
+      "dataset": "current"
+    },
+    {
+      "score_band": "Q3",
+      "clients": 1485,
+      "predicted": 0.025406415645090375,
+      "observed": 0.07272727272727272,
+      "dataset": "current"
+    },
+    {
+      "score_band": "Q4",
+      "clients": 1570,
+      "predicted": 0.05396226021084335,
+      "observed": 0.09363057324840764,
+      "dataset": "current"
+    },
+    {
+      "score_band": "Q5",
+      "clients": 2862,
+      "predicted": 0.24037186424117035,
+      "observed": 0.22606568832983928,
+      "dataset": "current"
+    }
+  ],
+  "reference_metrics": {
+    "roc_auc": 0.8503489195051496,
+    "pr_auc": 0.37053301186028503,
+    "ks": 0.5556110465608591,
+    "precision": 0.42802056555269924,
+    "recall": 0.4090909090909091,
+    "f1": 0.4183417085427136,
+    "approval_rate": 0.9338041351144388,
+    "default_rate": 0.06925891261805496,
+    "mean_score": 0.06771133372027194
+  }
+}

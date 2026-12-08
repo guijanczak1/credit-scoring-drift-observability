@@ -1,0 +1,126 @@
+{
+  "batch": "lote_corrompido",
+  "mode": "block",
+  "validated_at": "2026-12-08T13:42:50.232682+00:00",
+  "passed": false,
+  "rows": 306,
+  "valid_rows": 0,
+  "invalid_rows": 306,
+  "failures": 165,
+  "by_rule": [
+    {
+      "column": "late_30_59",
+      "check": "multiple_fields_uniqueness",
+      "failures": 12,
+      "examples": "0"
+    },
+    {
+      "column": "debt_ratio",
+      "check": "multiple_fields_uniqueness",
+      "failures": 12,
+      "examples": "0.108867428, 1.15798099, 0.819781392, 0.421806255, 0.246600906"
+    },
+    {
+      "column": "age",
+      "check": "multiple_fields_uniqueness",
+      "failures": 12,
+      "examples": "50, 73, 45, 37, 43"
+    },
+    {
+      "column": "real_estate_loans",
+      "check": "multiple_fields_uniqueness",
+      "failures": 12,
+      "examples": "1, 0, 2"
+    },
+    {
+      "column": "revolving_utilization",
+      "check": "multiple_fields_uniqueness",
+      "failures": 12,
+      "examples": "0.873216904, 0.009354385, 0.463809848, 0.239156407, 0.296034153"
+    },
+    {
+      "column": "monthly_income",
+      "check": "not_nullable",
+      "failures": 12,
+      "examples": "nan"
+    },
+    {
+      "column": "dependents",
+      "check": "multiple_fields_uniqueness",
+      "failures": 12,
+      "examples": "1.0, 2.0, 0.0"
+    },
+    {
+      "column": "late_60_89",
+      "check": "multiple_fields_uniqueness",
+      "failures": 12,
+      "examples": "0"
+    },
+    {
+      "column": "open_credit_lines",
+      "check": "multiple_fields_uniqueness",
+      "failures": 12,
+      "examples": "7, 40, 6, 4"
+    },
+    {
+      "column": "monthly_income",
+      "check": "multiple_fields_uniqueness",
+      "failures": 12,
+      "examples": "12500.0, 3050.0, 3750.0, 2000.0, 6833.0"
+    },
+    {
+      "column": "late_90",
+      "check": "multiple_fields_uniqueness",
+      "failures": 12,
+      "examples": "0"
+    },
+    {
+      "column": "age",
+      "check": "in_range(18, 100)",
+      "failures": 10,
+      "examples": "16, 150, nao_informado"
+    },
+    {
+      "column": "monthly_income",
+      "check": "in_range(100.0, 250000.0)",
+      "failures": 4,
+      "examples": "-2500.0"
+    },
+    {
+      "column": "late_90",
+      "check": "in_range(0, 20)",
+      "failures": 4,
+      "examples": "98"
+    },
+    {
+      "column": "age",
+      "check": "coerce_dtype('int64')",
+      "failures": 3,
+      "examples": "nao_informado"
+    },
+    {
+      "column": "age",
+      "check": "dtype('int64')",
+      "failures": 3,
+      "examples": "nao_informado"
+    },
+    {
+      "column": "dependents",
+      "check": "not_nullable",
+      "failures": 3,
+      "examples": "nan"
+    },
+    {
+      "column": "dependents",
+      "check": "coerce_dtype('int64')",
+      "failures": 3,
+      "examples": "nan"
+    },
+    {
+      "column": "dependents",
+      "check": "dtype('int64')",
+      "failures": 3,
+      "examples": "nan"
+    }
+  ]
+}

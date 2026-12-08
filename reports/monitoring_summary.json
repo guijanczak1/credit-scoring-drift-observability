@@ -1,0 +1,557 @@
+{
+  "run_id": "20261208T134233Z",
+  "reference_metrics": {
+    "roc_auc": 0.8503489195051496,
+    "pr_auc": 0.37053301186028503,
+    "ks": 0.5556110465608591,
+    "precision": 0.42802056555269924,
+    "recall": 0.4090909090909091,
+    "f1": 0.4183417085427136,
+    "approval_rate": 0.9338041351144388,
+    "default_rate": 0.06925891261805496,
+    "mean_score": 0.06771133372027194
+  },
+  "threshold": 0.2640506684172352,
+  "batches": [
+    {
+      "batch": "month_01",
+      "step": 1,
+      "status": "processed",
+      "rows_received": 8000,
+      "rows_valid": 8000,
+      "rows_quarantined": 0,
+      "contract_failures": 0,
+      "drift_share": 0.0,
+      "drifted_features": [],
+      "psi": {
+        "open_credit_lines": 0.0043,
+        "age": 0.0028,
+        "monthly_income": 0.0019,
+        "late_30_59": 0.0018,
+        "late_90": 0.0017,
+        "debt_ratio": 0.0016,
+        "score": 0.0014,
+        "dependents": 0.0012,
+        "revolving_utilization": 0.0009,
+        "late_60_89": 0.0003,
+        "real_estate_loans": 0.0
+      },
+      "ks": {
+        "open_credit_lines": 0.0149,
+        "age": 0.0177,
+        "monthly_income": 0.0129,
+        "late_30_59": 0.0039,
+        "late_90": 0.0024,
+        "debt_ratio": 0.0153,
+        "score": 0.0115,
+        "dependents": 0.0043,
+        "revolving_utilization": 0.0082,
+        "late_60_89": 0.0025,
+        "real_estate_loans": 0.0032
+      },
+      "score_psi": 0.0014,
+      "evidently_drift_share": 0.0,
+      "evidently_report": "evidently\\month_01.html",
+      "metrics": {
+        "roc_auc": 0.848242586943258,
+        "pr_auc": 0.35974910935138443,
+        "ks": 0.5520439292251372,
+        "precision": 0.4272030651340996,
+        "recall": 0.40545454545454546,
+        "f1": 0.416044776119403,
+        "approval_rate": 0.93475,
+        "default_rate": 0.06875,
+        "mean_score": 0.0664430308377201
+      },
+      "alerts": [],
+      "latency_ms": {
+        "ingest": 14.95,
+        "privacy": 19.58,
+        "validate": 11.0,
+        "score": 9.25,
+        "drift": 877.47,
+        "performance": 17.91,
+        "alerts": 0.56
+      }
+    },
+    {
+      "batch": "month_02",
+      "step": 2,
+      "status": "processed",
+      "rows_received": 8000,
+      "rows_valid": 8000,
+      "rows_quarantined": 0,
+      "contract_failures": 0,
+      "drift_share": 0.0,
+      "drifted_features": [],
+      "psi": {
+        "debt_ratio": 0.0336,
+        "age": 0.0224,
+        "monthly_income": 0.0136,
+        "score": 0.0118,
+        "revolving_utilization": 0.0092,
+        "dependents": 0.0032,
+        "late_30_59": 0.0016,
+        "open_credit_lines": 0.0011,
+        "late_90": 0.0006,
+        "late_60_89": 0.0003,
+        "real_estate_loans": 0.0
+      },
+      "ks": {
+        "debt_ratio": 0.0754,
+        "age": 0.0641,
+        "monthly_income": 0.0519,
+        "score": 0.0429,
+        "revolving_utilization": 0.0986,
+        "dependents": 0.0088,
+        "late_30_59": 0.007,
+        "open_credit_lines": 0.008,
+        "late_90": 0.001,
+        "late_60_89": 0.0032,
+        "real_estate_loans": 0.0034
+      },
+      "score_psi": 0.0118,
+      "evidently_drift_share": 0.09090909090909091,
+      "evidently_report": "evidently\\month_02.html",
+      "metrics": {
+        "roc_auc": 0.8033475571326897,
+        "pr_auc": 0.35180940076154044,
+        "ks": 0.46657921807059405,
+        "precision": 0.3958333333333333,
+        "recall": 0.3902053712480253,
+        "f1": 0.3929992044550517,
+        "approval_rate": 0.922,
+        "default_rate": 0.079125,
+        "mean_score": 0.07620183093339078
+      },
+      "alerts": [
+        {
+          "type": "PERFORMANCE_DEGRADATION",
+          "severity": "warning",
+          "message": "ROC-AUC caiu 0.047 (0.850 → 0.803)",
+          "value": 0.8033475571326897,
+          "threshold": 0.8203489195051495
+        }
+      ],
+      "latency_ms": {
+        "ingest": 8.15,
+        "privacy": 20.21,
+        "validate": 10.73,
+        "score": 9.2,
+        "drift": 554.85,
+        "performance": 17.7,
+        "alerts": 0.56
+      }
+    },
+    {
+      "batch": "month_03",
+      "step": 3,
+      "status": "processed",
+      "rows_received": 8000,
+      "rows_valid": 8000,
+      "rows_quarantined": 0,
+      "contract_failures": 0,
+      "drift_share": 0.0,
+      "drifted_features": [],
+      "psi": {
+        "debt_ratio": 0.0831,
+        "age": 0.0799,
+        "monthly_income": 0.0422,
+        "score": 0.0405,
+        "revolving_utilization": 0.038,
+        "dependents": 0.0034,
+        "open_credit_lines": 0.0022,
+        "late_30_59": 0.002,
+        "late_90": 0.0017,
+        "late_60_89": 0.0008,
+        "real_estate_loans": 0.0005
+      },
+      "ks": {
+        "debt_ratio": 0.1223,
+        "age": 0.1068,
+        "monthly_income": 0.0893,
+        "score": 0.0762,
+        "revolving_utilization": 0.1341,
+        "dependents": 0.0166,
+        "open_credit_lines": 0.0102,
+        "late_30_59": 0.0031,
+        "late_90": 0.0039,
+        "late_60_89": 0.0033,
+        "real_estate_loans": 0.0075
+      },
+      "score_psi": 0.0405,
+      "evidently_drift_share": 0.09090909090909091,
+      "evidently_report": "evidently\\month_03.html",
+      "metrics": {
+        "roc_auc": 0.7568890583101897,
+        "pr_auc": 0.3304808054273643,
+        "ks": 0.3977626412564644,
+        "precision": 0.3832658569500675,
+        "recall": 0.3858695652173913,
+        "f1": 0.3845633039945836,
+        "approval_rate": 0.907375,
+        "default_rate": 0.092,
+        "mean_score": 0.08529138786028614
+      },
+      "alerts": [
+        {
+          "type": "PERFORMANCE_DEGRADATION",
+          "severity": "critical",
+          "message": "ROC-AUC caiu 0.093 (0.850 → 0.757)",
+          "value": 0.7568890583101897,
+          "threshold": 0.8203489195051495
+        }
+      ],
+      "latency_ms": {
+        "ingest": 8.91,
+        "privacy": 20.01,
+        "validate": 10.43,
+        "score": 7.44,
+        "drift": 540.87,
+        "performance": 17.2,
+        "alerts": 0.5
+      }
+    },
+    {
+      "batch": "lote_corrompido",
+      "step": 4,
+      "status": "blocked",
+      "rows_received": 306,
+      "rows_valid": 0,
+      "rows_quarantined": 306,
+      "contract_failures": 165,
+      "drift_share": 0.0,
+      "drifted_features": [],
+      "psi": {},
+      "ks": {},
+      "score_psi": 0.0,
+      "evidently_drift_share": 0.0,
+      "evidently_report": null,
+      "metrics": {},
+      "alerts": [
+        {
+          "type": "DATA_QUALITY",
+          "severity": "critical",
+          "message": "lote bloqueado: 165 violações do contrato em 306 linhas",
+          "value": 165.0,
+          "threshold": 0.0
+        }
+      ],
+      "latency_ms": {
+        "ingest": 5.22,
+        "privacy": 1.43,
+        "validate": 37.94
+      }
+    },
+    {
+      "batch": "month_04",
+      "step": 5,
+      "status": "processed",
+      "rows_received": 8000,
+      "rows_valid": 8000,
+      "rows_quarantined": 0,
+      "contract_failures": 0,
+      "drift_share": 0.2,
+      "drifted_features": [
+        "debt_ratio",
+        "age"
+      ],
+      "psi": {
+        "debt_ratio": 0.1661,
+        "age": 0.1387,
+        "monthly_income": 0.0954,
+        "score": 0.0767,
+        "revolving_utilization": 0.0663,
+        "dependents": 0.0033,
+        "late_90": 0.0026,
+        "open_credit_lines": 0.0016,
+        "late_30_59": 0.0012,
+        "late_60_89": 0.0012,
+        "real_estate_loans": 0.0006
+      },
+      "ks": {
+        "debt_ratio": 0.1734,
+        "age": 0.1477,
+        "monthly_income": 0.1239,
+        "score": 0.1049,
+        "revolving_utilization": 0.1585,
+        "dependents": 0.0166,
+        "late_90": 0.0055,
+        "open_credit_lines": 0.0058,
+        "late_30_59": 0.0033,
+        "late_60_89": 0.0007,
+        "real_estate_loans": 0.0102
+      },
+      "score_psi": 0.0767,
+      "evidently_drift_share": 0.18181818181818182,
+      "evidently_report": "evidently\\month_04.html",
+      "metrics": {
+        "roc_auc": 0.7415937939112192,
+        "pr_auc": 0.34969073061599243,
+        "ks": 0.3686840111813169,
+        "precision": 0.38681592039800994,
+        "recall": 0.3663133097762073,
+        "f1": 0.3762855414398064,
+        "approval_rate": 0.8995,
+        "default_rate": 0.106125,
+        "mean_score": 0.09230213566099232
+      },
+      "alerts": [
+        {
+          "type": "FEATURE_DRIFT",
+          "severity": "warning",
+          "message": "drift em debt_ratio: PSI 0.166 (KS 0.173)",
+          "value": 0.1661,
+          "threshold": 0.1
+        },
+        {
+          "type": "FEATURE_DRIFT",
+          "severity": "warning",
+          "message": "drift em age: PSI 0.139 (KS 0.148)",
+          "value": 0.1387,
+          "threshold": 0.1
+        },
+        {
+          "type": "PERFORMANCE_DEGRADATION",
+          "severity": "critical",
+          "message": "ROC-AUC caiu 0.109 (0.850 → 0.742)",
+          "value": 0.7415937939112192,
+          "threshold": 0.8203489195051495
+        }
+      ],
+      "latency_ms": {
+        "ingest": 8.51,
+        "privacy": 19.88,
+        "validate": 11.34,
+        "score": 9.31,
+        "drift": 566.09,
+        "performance": 18.17,
+        "alerts": 0.73
+      }
+    },
+    {
+      "batch": "month_05",
+      "step": 6,
+      "status": "processed",
+      "rows_received": 8000,
+      "rows_valid": 8000,
+      "rows_quarantined": 0,
+      "contract_failures": 0,
+      "drift_share": 0.3,
+      "drifted_features": [
+        "age",
+        "debt_ratio",
+        "monthly_income"
+      ],
+      "psi": {
+        "age": 0.2965,
+        "debt_ratio": 0.2518,
+        "monthly_income": 0.1778,
+        "score": 0.1235,
+        "revolving_utilization": 0.0995,
+        "dependents": 0.0022,
+        "late_90": 0.002,
+        "late_60_89": 0.0015,
+        "open_credit_lines": 0.0014,
+        "late_30_59": 0.0011,
+        "real_estate_loans": 0.0002
+      },
+      "ks": {
+        "age": 0.1982,
+        "debt_ratio": 0.2089,
+        "monthly_income": 0.1771,
+        "score": 0.1371,
+        "revolving_utilization": 0.1827,
+        "dependents": 0.014,
+        "late_90": 0.0019,
+        "late_60_89": 0.0021,
+        "open_credit_lines": 0.0079,
+        "late_30_59": 0.0077,
+        "real_estate_loans": 0.006
+      },
+      "score_psi": 0.1235,
+      "evidently_drift_share": 0.2727272727272727,
+      "evidently_report": "evidently\\month_05.html",
+      "metrics": {
+        "roc_auc": 0.727298523053452,
+        "pr_auc": 0.30941397848709856,
+        "ks": 0.344001368236479,
+        "precision": 0.3583061889250814,
+        "recall": 0.3724604966139955,
+        "f1": 0.36524626452684006,
+        "approval_rate": 0.884875,
+        "default_rate": 0.11075,
+        "mean_score": 0.09960132284461448
+      },
+      "alerts": [
+        {
+          "type": "FEATURE_DRIFT",
+          "severity": "critical",
+          "message": "drift em age: PSI 0.296 (KS 0.198)",
+          "value": 0.2965,
+          "threshold": 0.25
+        },
+        {
+          "type": "FEATURE_DRIFT",
+          "severity": "critical",
+          "message": "drift em debt_ratio: PSI 0.252 (KS 0.209)",
+          "value": 0.2518,
+          "threshold": 0.25
+        },
+        {
+          "type": "FEATURE_DRIFT",
+          "severity": "warning",
+          "message": "drift em monthly_income: PSI 0.178 (KS 0.177)",
+          "value": 0.1778,
+          "threshold": 0.1
+        },
+        {
+          "type": "DATASET_DRIFT",
+          "severity": "critical",
+          "message": "30% das features com drift",
+          "value": 0.3,
+          "threshold": 0.3
+        },
+        {
+          "type": "PREDICTION_DRIFT",
+          "severity": "warning",
+          "message": "distribuição do score mudou: PSI 0.123",
+          "value": 0.1235,
+          "threshold": 0.1
+        },
+        {
+          "type": "PERFORMANCE_DEGRADATION",
+          "severity": "critical",
+          "message": "ROC-AUC caiu 0.123 (0.850 → 0.727)",
+          "value": 0.727298523053452,
+          "threshold": 0.8203489195051495
+        }
+      ],
+      "latency_ms": {
+        "ingest": 9.31,
+        "privacy": 21.44,
+        "validate": 10.69,
+        "score": 13.01,
+        "drift": 545.94,
+        "performance": 18.0,
+        "alerts": 0.7
+      }
+    },
+    {
+      "batch": "month_06",
+      "step": 7,
+      "status": "processed",
+      "rows_received": 8000,
+      "rows_valid": 8000,
+      "rows_quarantined": 0,
+      "contract_failures": 0,
+      "drift_share": 0.4,
+      "drifted_features": [
+        "age",
+        "debt_ratio",
+        "monthly_income",
+        "revolving_utilization"
+      ],
+      "psi": {
+        "age": 0.5367,
+        "debt_ratio": 0.3544,
+        "monthly_income": 0.2424,
+        "score": 0.207,
+        "revolving_utilization": 0.1186,
+        "dependents": 0.0017,
+        "open_credit_lines": 0.0015,
+        "late_30_59": 0.001,
+        "late_90": 0.0007,
+        "late_60_89": 0.0005,
+        "real_estate_loans": 0.0002
+      },
+      "ks": {
+        "age": 0.2715,
+        "debt_ratio": 0.2533,
+        "monthly_income": 0.2001,
+        "score": 0.1639,
+        "revolving_utilization": 0.1931,
+        "dependents": 0.01,
+        "open_credit_lines": 0.0077,
+        "late_30_59": 0.0036,
+        "late_90": 0.0007,
+        "late_60_89": 0.0021,
+        "real_estate_loans": 0.0054
+      },
+      "score_psi": 0.207,
+      "evidently_drift_share": 0.36363636363636365,
+      "evidently_report": "evidently\\month_06.html",
+      "metrics": {
+        "roc_auc": 0.7201599881018146,
+        "pr_auc": 0.34734904939192135,
+        "ks": 0.32608252241533175,
+        "precision": 0.3953241232731137,
+        "recall": 0.3683168316831683,
+        "f1": 0.3813429010763711,
+        "approval_rate": 0.882375,
+        "default_rate": 0.12625,
+        "mean_score": 0.10429646397639335
+      },
+      "alerts": [
+        {
+          "type": "FEATURE_DRIFT",
+          "severity": "critical",
+          "message": "drift em age: PSI 0.537 (KS 0.272)",
+          "value": 0.5367,
+          "threshold": 0.25
+        },
+        {
+          "type": "FEATURE_DRIFT",
+          "severity": "critical",
+          "message": "drift em debt_ratio: PSI 0.354 (KS 0.253)",
+          "value": 0.3544,
+          "threshold": 0.25
+        },
+        {
+          "type": "FEATURE_DRIFT",
+          "severity": "warning",
+          "message": "drift em monthly_income: PSI 0.242 (KS 0.200)",
+          "value": 0.2424,
+          "threshold": 0.1
+        },
+        {
+          "type": "FEATURE_DRIFT",
+          "severity": "warning",
+          "message": "drift em revolving_utilization: PSI 0.119 (KS 0.193)",
+          "value": 0.1186,
+          "threshold": 0.1
+        },
+        {
+          "type": "DATASET_DRIFT",
+          "severity": "critical",
+          "message": "40% das features com drift",
+          "value": 0.4,
+          "threshold": 0.3
+        },
+        {
+          "type": "PREDICTION_DRIFT",
+          "severity": "warning",
+          "message": "distribuição do score mudou: PSI 0.207",
+          "value": 0.207,
+          "threshold": 0.1
+        },
+        {
+          "type": "PERFORMANCE_DEGRADATION",
+          "severity": "critical",
+          "message": "ROC-AUC caiu 0.130 (0.850 → 0.720)",
+          "value": 0.7201599881018146,
+          "threshold": 0.8203489195051495
+        }
+      ],
+      "latency_ms": {
+        "ingest": 8.46,
+        "privacy": 19.92,
+        "validate": 10.56,
+        "score": 6.86,
+        "drift": 693.52,
+        "performance": 18.82,
+        "alerts": 0.76
+      }
+    }
+  ]
+}

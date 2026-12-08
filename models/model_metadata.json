@@ -1,0 +1,54 @@
+{
+  "model_name": "hist_gradient_boosting",
+  "threshold": 0.2640506684172352,
+  "features": [
+    "revolving_utilization",
+    "age",
+    "late_30_59",
+    "debt_ratio",
+    "monthly_income",
+    "open_credit_lines",
+    "late_90",
+    "real_estate_loans",
+    "late_60_89",
+    "dependents"
+  ],
+  "target": "default_2y",
+  "reference_metrics": {
+    "roc_auc": 0.8503489195051496,
+    "pr_auc": 0.37053301186028503,
+    "ks": 0.5556110465608591,
+    "precision": 0.42802056555269924,
+    "recall": 0.4090909090909091,
+    "f1": 0.4183417085427136,
+    "approval_rate": 0.9338041351144388,
+    "default_rate": 0.06925891261805496,
+    "mean_score": 0.06771133372027194
+  },
+  "candidates": {
+    "logistic_regression": {
+      "roc_auc": 0.8430022822563275,
+      "pr_auc": 0.37198777934550536,
+      "ks": 0.5332365790817204,
+      "precision": 0.39384615384615385,
+      "recall": 0.47174447174447176,
+      "f1": 0.4292901062045836,
+      "approval_rate": 0.9170424572449587,
+      "default_rate": 0.06925891261805496,
+      "mean_score": 0.3417008272717916
+    },
+    "hist_gradient_boosting": {
+      "roc_auc": 0.8503489195051496,
+      "pr_auc": 0.37053301186028503,
+      "ks": 0.5556110465608591,
+      "precision": 0.42802056555269924,
+      "recall": 0.4090909090909091,
+      "f1": 0.4183417085427136,
+      "approval_rate": 0.9338041351144388,
+      "default_rate": 0.06925891261805496,
+      "mean_score": 0.06771133372027194
+    }
+  },
+  "reference_data_hash": "e546dc510f7b8d59",
+  "sklearn_version": "1.9.1"
+}

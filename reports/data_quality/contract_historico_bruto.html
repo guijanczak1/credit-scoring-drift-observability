@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<title>Contrato de dados — historico_bruto</title>
+<style>body{font-family:system-ui,sans-serif;max-width:1000px;margin:2rem auto;color:#1f2328}
+.badge{display:inline-block;padding:.3rem .8rem;border-radius:6px;color:#fff;background:#cf222e;
+font-weight:600} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;padding:.4rem;text-align:left;font-size:.9rem}
+.kpi{display:flex;gap:2rem} .kpi div{font-size:1.4rem;font-weight:600}
+.kpi span{display:block;font-size:.8rem;color:#59636e;font-weight:400}</style></head><body>
+<h1>Contrato de dados — <code>historico_bruto</code></h1>
+<p><span class="badge">REPROVADO</span> &nbsp; modo <b>filter</b> · 2026-12-08T13:42:26.835908+00:00</p>
+<p>Linhas reprovadas separadas em quarentena; as demais seguem.</p>
+<div class="kpi"><div>150,000<span>linhas recebidas</span></div>
+<div>117,522<span>linhas aprovadas</span></div>
+<div>32,478<span>linhas reprovadas</span></div>
+<div>79,813<span>violações</span></div></div>
+<h2>Violações por regra</h2><table class="dataframe t">
+  <thead>
+    <tr style="text-align: right;">
+      <th>column</th>
+      <th>check</th>
+      <th>failures</th>
+      <th>examples</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>monthly_income</td>
+      <td>not_nullable</td>
+      <td>29731</td>
+      <td>nan</td>
+    </tr>
+    <tr>
+      <td>debt_ratio</td>
+      <td>in_range(0.0, 50.0)</td>
+      <td>25934</td>
+      <td>251.0, 1565.0, 2701.0, 3969.0, 2202.0</td>
+    </tr>
+    <tr>
+      <td>dependents</td>
+      <td>dtype('int64')</td>
+      <td>3924</td>
+      <td>nan</td>
+    </tr>
+    <tr>
+      <td>dependents</td>
+      <td>not_nullable</td>
+      <td>3924</td>
+      <td>nan</td>
+    </tr>
+    <tr>
+      <td>dependents</td>
+      <td>coerce_dtype('int64')</td>
+      <td>3924</td>
+      <td>nan</td>
+    </tr>
+    <tr>
+      <td>monthly_income</td>
+      <td>in_range(100.0, 250000.0)</td>
+      <td>2297</td>
+      <td>1.0, 0.0, 83.0, 40.0, 2.0</td>
+    </tr>
+    <tr>
+      <td>revolving_utilization</td>
+      <td>multiple_fields_uniqueness</td>
+      <td>1000</td>
+      <td>0.9999999, 0.0</td>
+    </tr>
+    <tr>
+      <td>real_estate_loans</td>
+      <td>multiple_fields_uniqueness</td>
+      <td>1000</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>age</td>
+      <td>multiple_fields_uniqueness</td>
+      <td>1000</td>
+      <td>77.0, 52.0, 90.0, 79.0, 81.0</td>
+    </tr>
+    <tr>
+      <td>debt_ratio</td>
+      <td>multiple_fields_uniqueness</td>
+      <td>1000</td>
+      <td>0.0, 3.0, 7.0, 0.633373934, 24.0</td>
+    </tr>
+    <tr>
+      <td>open_credit_lines</td>
+      <td>multiple_fields_uniqueness</td>
+      <td>1000</td>
+      <td>0.0, 2.0, 1.0, 3.0, 4.0</td>
+    </tr>
+    <tr>
+      <td>late_90</td>
+      <td>multiple_fields_uniqueness</td>
+      <td>1000</td>
+      <td>0.0, 98.0, 1.0</td>
+    </tr>
+    <tr>
+      <td>late_60_89</td>
+      <td>multiple_fields_uniqueness</td>
+      <td>1000</td>
+      <td>0.0, 98.0</td>
+    </tr>
+    <tr>
+      <td>late_30_59</td>
+      <td>multiple_fields_uniqueness</td>
+      <td>1000</td>
+      <td>0.0, 98.0</td>
+    </tr>
+    <tr>
+      <td>dependents</td>
+      <td>multiple_fields_uniqueness</td>
+      <td>833</td>
+      <td>0.0, 1.0, 2.0</td>
+    </tr>
+    <tr>
+      <td>late_60_89</td>
+      <td>in_range(0, 20)</td>
+      <td>269</td>
+      <td>98, 96</td>
+    </tr>
+    <tr>
+      <td>late_90</td>
+      <td>in_range(0, 20)</td>
+      <td>269</td>
+      <td>98, 96</td>
+    </tr>
+    <tr>
+      <td>late_30_59</td>
+      <td>in_range(0, 20)</td>
+      <td>269</td>
+      <td>98, 96</td>
+    </tr>
+    <tr>
+      <td>revolving_utilization</td>
+      <td>in_range(0.0, 10.0)</td>
+      <td>241</td>
+      <td>3081.0, 20514.0, 6324.0, 1708.0, 29110.0</td>
+    </tr>
+    <tr>
+      <td>monthly_income</td>
+      <td>multiple_fields_uniqueness</td>
+      <td>150</td>
+      <td>929.0, 1000.0, 820.0, 2500.0, 0.0</td>
+    </tr>
+    <tr>
+      <td>client_id</td>
+      <td>field_uniqueness</td>
+      <td>34</td>
+      <td>4fcedabe2c0a3b33, 30c4e88c67906f23, a561661a5eec4ba0, cdc1b4a7f60ac643, afa05fbcd817c1a7</td>
+    </tr>
+    <tr>
+      <td>age</td>
+      <td>in_range(18, 100)</td>
+      <td>14</td>
+      <td>0, 101, 102, 105, 103</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Regras do contrato</h2><table><tr><th>Regra</th><th>Definição</th></tr><tr><td>sem nulos</td><td>nenhuma coluna aceita valor ausente (renda incluída)</td></tr><tr><td>idade</td><td>18 ≤ age ≤ 100</td></tr><tr><td>renda</td><td>100 ≤ monthly_income ≤ 250,000</td></tr><tr><td>rotativo</td><td>0 ≤ revolving_utilization ≤ 10.0</td></tr><tr><td>endividamento</td><td>0 ≤ debt_ratio ≤ 50.0</td></tr><tr><td>atrasos</td><td>0 ≤ late_* ≤ 20 (códigos 96/98 são erro de origem)</td></tr><tr><td>pseudonimização</td><td>client_id = token hex de 16 caracteres, único</td></tr><tr><td>duplicatas</td><td>a mesma combinação de atributos não pode repetir</td></tr><tr><td>estrutura</td><td>strict: nenhuma coluna fora do contrato, nenhuma faltando</td></tr><tr><td>alvo</td><td>default_2y ∈ {0, 1} nos lotes rotulados</td></tr></table>
+</body></html>

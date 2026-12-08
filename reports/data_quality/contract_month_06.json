@@ -1,0 +1,11 @@
+{
+  "batch": "month_06",
+  "mode": "block",
+  "validated_at": "2026-12-08T13:42:40.369770+00:00",
+  "passed": true,
+  "rows": 8000,
+  "valid_rows": 8000,
+  "invalid_rows": 0,
+  "failures": 0,
+  "by_rule": []
+}

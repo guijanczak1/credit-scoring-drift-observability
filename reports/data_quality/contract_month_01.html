@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<title>Contrato de dados — month_01</title>
+<style>body{font-family:system-ui,sans-serif;max-width:1000px;margin:2rem auto;color:#1f2328}
+.badge{display:inline-block;padding:.3rem .8rem;border-radius:6px;color:#fff;background:#1a7f37;
+font-weight:600} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;padding:.4rem;text-align:left;font-size:.9rem}
+.kpi{display:flex;gap:2rem} .kpi div{font-size:1.4rem;font-weight:600}
+.kpi span{display:block;font-size:.8rem;color:#59636e;font-weight:400}</style></head><body>
+<h1>Contrato de dados — <code>month_01</code></h1>
+<p><span class="badge">APROVADO</span> &nbsp; modo <b>block</b> · 2026-12-08T13:42:33.507052+00:00</p>
+<p>Lote liberado para o modelo.</p>
+<div class="kpi"><div>8,000<span>linhas recebidas</span></div>
+<div>8,000<span>linhas aprovadas</span></div>
+<div>0<span>linhas reprovadas</span></div>
+<div>0<span>violações</span></div></div>
+<h2>Violações por regra</h2><p>Nenhuma falha.</p>
+<h2>Regras do contrato</h2><table><tr><th>Regra</th><th>Definição</th></tr><tr><td>sem nulos</td><td>nenhuma coluna aceita valor ausente (renda incluída)</td></tr><tr><td>idade</td><td>18 ≤ age ≤ 100</td></tr><tr><td>renda</td><td>100 ≤ monthly_income ≤ 250,000</td></tr><tr><td>rotativo</td><td>0 ≤ revolving_utilization ≤ 10.0</td></tr><tr><td>endividamento</td><td>0 ≤ debt_ratio ≤ 50.0</td></tr><tr><td>atrasos</td><td>0 ≤ late_* ≤ 20 (códigos 96/98 são erro de origem)</td></tr><tr><td>pseudonimização</td><td>client_id = token hex de 16 caracteres, único</td></tr><tr><td>duplicatas</td><td>a mesma combinação de atributos não pode repetir</td></tr><tr><td>estrutura</td><td>strict: nenhuma coluna fora do contrato, nenhuma faltando</td></tr><tr><td>alvo</td><td>default_2y ∈ {0, 1} nos lotes rotulados</td></tr></table>
+</body></html>
