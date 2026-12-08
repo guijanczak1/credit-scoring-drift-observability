@@ -63,6 +63,8 @@ class Thresholds:
     auc_drop_alert: float = 0.03
     recall_drop_alert: float = 0.10
     min_reference_auc: float = 0.80
+    peak_memory_mb_alert: float = 2048.0
+    system_memory_pct_alert: float = 90.0
 
 
 @dataclass(frozen=True)

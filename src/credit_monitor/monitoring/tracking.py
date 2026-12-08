@@ -25,6 +25,9 @@ CHAMPION_ALIAS = "champion"
 def configure(settings: Settings, experiment: str) -> str:
     """Aponta para o backend (SQLite local por padrão) e garante o experimento."""
     mlflow.set_tracking_uri(settings.mlflow_uri)
+    # Métricas de sistema (CPU, memória, disco, rede) a cada 1 s nas execuções que pedem.
+    mlflow.set_system_metrics_sampling_interval(1)
+    mlflow.set_system_metrics_samples_before_logging(1)
     existing = mlflow.get_experiment_by_name(experiment)
     if existing is None:
         exp_id = mlflow.create_experiment(experiment, artifact_location=settings.mlflow_artifacts)

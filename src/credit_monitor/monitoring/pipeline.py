@@ -35,6 +35,7 @@ from credit_monitor.model.predict import LoadedModel, load_model
 from credit_monitor.model.train import scored_reference_path
 from credit_monitor.monitoring import alerts as alerting
 from credit_monitor.monitoring.evidently_reports import build_report
+from credit_monitor.monitoring.infra import host_snapshot
 from credit_monitor.monitoring.stats import drift_table
 from credit_monitor.monitoring.tasks import TaskTracker
 from credit_monitor.monitoring.tracking import MONITORING_EXPERIMENT, configure, safe_metric_name
@@ -66,6 +67,7 @@ class BatchOutcome:
     metrics: dict[str, float] = field(default_factory=dict)
     alerts: list[dict[str, Any]] = field(default_factory=list)
     latency_ms: dict[str, float] = field(default_factory=dict)
+    infra: dict[str, float] = field(default_factory=dict)
 
 
 def batch_sequence(settings: Settings, include_corrupted: bool = True) -> list[Path]:
@@ -91,12 +93,17 @@ class MonitoringPipeline:
         self.scored_batches: dict[str, pd.DataFrame] = {}
         self.alerts_path = settings.reports_dir / "alerts.jsonl"
         self.schema = build_schema(labeled=True)
+        self.host: dict[str, float] = {}
 
     def run(self, batches: list[Path]) -> list[BatchOutcome]:
         self.alerts_path.unlink(missing_ok=True)
         configure(self.settings, MONITORING_EXPERIMENT)
-        with mlflow.start_run(run_name=f"monitoring-{self.run_id}") as parent:
+        with mlflow.start_run(
+            run_name=f"monitoring-{self.run_id}", log_system_metrics=True
+        ) as parent:
             mlflow.set_tags({"stage": "monitoring", "batches": len(batches)})
+            self.host = host_snapshot(self.settings.data_dir)
+            mlflow.log_params({f"host_{k}": v for k, v in self.host.items()})
             for step, path in enumerate(batches, start=1):
                 outcome = self.process(path, step)
                 self.outcomes.append(outcome)
@@ -140,6 +147,7 @@ class MonitoringPipeline:
             alerting.publish([alert], self.alerts_path)
             outcome.alerts = [_alert_dict(alert)]
             outcome.latency_ms = t.latency_by_task(name)
+            outcome.infra = t.infra_by_batch(name)
             return outcome
         outcome.rows_valid = len(valid)
 
@@ -170,15 +178,20 @@ class MonitoringPipeline:
             rec.rows_out = len(scored)
 
         with t.task(name, "alerts") as rec:
-            raised = alerting.drift_alerts(
-                name, features, outcome.score_psi, outcome.drift_share, thresholds
-            ) + alerting.performance_alerts(
-                name, self.reference_metrics, outcome.metrics, thresholds
+            raised = (
+                alerting.drift_alerts(
+                    name, features, outcome.score_psi, outcome.drift_share, thresholds
+                )
+                + alerting.performance_alerts(
+                    name, self.reference_metrics, outcome.metrics, thresholds
+                )
+                + alerting.infra_alerts(name, t.infra_by_batch(name), thresholds)
             )
             alerting.publish(raised, self.alerts_path)
             outcome.alerts = [_alert_dict(a) for a in raised]
             rec.rows_out = len(raised)
         outcome.latency_ms = t.latency_by_task(name)
+        outcome.infra = t.infra_by_batch(name)
         log.info(
             "lote monitorado",
             extra={
@@ -203,6 +216,7 @@ class MonitoringPipeline:
             "total_latency_ms": sum(o.latency_ms.values()),
         }
         metrics |= {f"latency_{k}_ms": v for k, v in o.latency_ms.items()}
+        metrics |= {f"infra_{k}": v for k, v in o.infra.items()}
         if o.status == "processed":
             metrics |= {
                 "drift_share": o.drift_share,
@@ -236,6 +250,7 @@ class MonitoringPipeline:
                     "run_id": self.run_id,
                     "reference_metrics": self.reference_metrics,
                     "threshold": self.model.threshold,
+                    "host": self.host,
                     "batches": summary,
                 },
                 ensure_ascii=False,

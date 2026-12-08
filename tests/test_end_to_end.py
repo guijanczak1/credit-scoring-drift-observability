@@ -41,9 +41,13 @@ def test_full_pipeline(home: Settings, capsys: pytest.CaptureFixture[str]) -> No
     assert (reports / "evidently" / "month_03.html").exists()
     assert (reports / "figures" / "psi_heatmap.png").exists()
     assert (reports / "figures" / "causal_attribution.png").exists()
+    assert (reports / "figures" / "infrastructure.png").exists()
+    assert summary["host"]["cpu_count"] >= 1
+    assert last["infra"]["peak_rss_mb"] > 0
     runs = pd.read_json(reports / "pipeline_runs.jsonl", lines=True)
     assert {"ingest", "privacy", "validate", "score", "drift", "performance", "alerts"} <= set(
         runs["task"]
     )
+    assert {"cpu_time_ms", "peak_rss_mb", "system_memory_percent"} <= set(runs.columns)
     out = capsys.readouterr().out
     assert "blocked" in out and "painel" in out

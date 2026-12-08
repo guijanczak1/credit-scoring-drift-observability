@@ -22,6 +22,7 @@ class AlertType(StrEnum):
     DATASET_DRIFT = "DATASET_DRIFT"
     PREDICTION_DRIFT = "PREDICTION_DRIFT"
     PERFORMANCE_DEGRADATION = "PERFORMANCE_DEGRADATION"
+    INFRASTRUCTURE = "INFRASTRUCTURE"
 
 
 class Severity(StrEnum):
@@ -132,6 +133,36 @@ def performance_alerts(
                 f"({reference['recall']:.3f} → {current['recall']:.3f})",
                 current["recall"],
                 reference["recall"] - t.recall_drop_alert,
+            )
+        )
+    return alerts
+
+
+def infra_alerts(batch: str, infra: dict[str, float], t: Thresholds) -> list[Alert]:
+    """Pressão de memória do processo ou da máquina durante o lote."""
+    alerts: list[Alert] = []
+    peak = infra.get("peak_rss_mb", 0.0)
+    if peak >= t.peak_memory_mb_alert:
+        alerts.append(
+            Alert(
+                batch,
+                AlertType.INFRASTRUCTURE,
+                Severity.WARNING,
+                f"pico de memória do pipeline em {peak:.0f} MB",
+                peak,
+                t.peak_memory_mb_alert,
+            )
+        )
+    system = infra.get("system_memory_percent", 0.0)
+    if system >= t.system_memory_pct_alert:
+        alerts.append(
+            Alert(
+                batch,
+                AlertType.INFRASTRUCTURE,
+                Severity.CRITICAL,
+                f"memória da máquina em {system:.0f}%",
+                system,
+                t.system_memory_pct_alert,
             )
         )
     return alerts
